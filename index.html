@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud Detection</title>
+<style>
+body { font-family: Arial, sans-serif; background-color: #f2f2f2; }
+.container { max-width: 500px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+h2 { text-align: center; color: #4a148c; }
+input, select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+button { background-color: #4a148c; color: white; padding: 10px; width: 100%; border: none; border-radius: 5px; cursor: pointer; }
+button:hover { background-color: #7b1fa2; }
+.prediction { text-align: center; font-size: 1.2em; margin-top: 20px; color: #d32f2f; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Fraud Transaction Prediction</h2>
+<form action="/predict" method="POST">
+<label>Transaction Amount:</label>
+<input type="number" name="transaction_amount" step="0.01" required>
+
+<label>Old Balance:</label>
+<input type="number" name="old_balance" step="0.01" required>
+
+<label>New Balance:</label>
+<input type="number" name="new_balance" step="0.01" required>
+
+<label>Account Age (months):</label>
+<input type="number" name="account_age" required>
+
+<label>International Transaction:</label>
+<select name="is_international" required>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+</select>
+
+<label>Transaction Type:</label>
+<select name="transaction_type" required>
+    <option value="Payment">Payment</option>
+    <option value="Transfer">Transfer</option>
+    <option value="Withdrawal">Withdrawal</option>
+</select>
+
+<button type="submit">Predict</button>
+</form>
+
+{% if prediction_text %}
+<div class="prediction">{{ prediction_text }}</div>
+{% endif %}
+</div>
+</body>
+</html>
